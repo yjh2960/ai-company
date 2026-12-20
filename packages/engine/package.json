@@ -1,0 +1,22 @@
+{
+  "name": "@ai-company/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI 회사 회의 엔진 — 화면 없이 실행되는 토론·심판 엔진",
+  "scripts": {
+    "meeting": "tsx src/cli.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "autopilot": "tsx src/autopilot-cli.ts",
+    "compare": "tsx src/compare-cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "@playwright/mcp": "0.0.88"
+  }
+}

@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 회사 — 목업</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h7A2.5 2.5 0 0 1 16 6.5v4a2.5 2.5 0 0 1-2.5 2.5H9l-3 2.5V13h0.5"/><path d="M19 9.5h0a1.5 1.5 0 0 1 1.5 1.5v4A2.5 2.5 0 0 1 18 17.5v2.5l-3-2.5h-3.5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 6A1.5 1.5 0 0 1 6 4.5h12A1.5 1.5 0 0 1 19.5 6v9a1.5 1.5 0 0 1-1.5 1.5H10l-5.5 4z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13.5 6.8 6h10.4l2.8 7.5V18a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z"/><path d="M4 13.5h4.5l1.2 2h4.6l1.2-2H20"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="4" y="4.5" width="4.5" height="15" rx="1.2"/><rect x="10" y="4.5" width="4.5" height="9.5" rx="1.2"/><rect x="16" y="4.5" width="4" height="12" rx="1.2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h6.5L18 8v12a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M13.5 3.5V8H18M9.8 12.5h5.4M9.8 16h5.4"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5c.7-3 2.8-4.7 5.5-4.7s4.8 1.7 5.5 4.7"/><path d="M15.5 5.7a3 3 0 0 1 0 5.6M17.2 14.9c1.6.6 2.7 2.2 3.3 4.6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.6-4.6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12 19.5 5l-5 14.5-2.8-6z"/><path d="m11.7 13.5 7.8-8.5"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6.5v11M15 6.5v11"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+    <symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M15.5 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.7 8.7 0 1 0-3.4 6.9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.8v4.5l3 1.9"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.9 3.6 17a2 2 0 0 0 1.7 3h13.4a2 2 0 0 0 1.7-3L13.7 4.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 16.8v.2"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m7.5 10 3 2.5-3 2.5M12.5 15h4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.6A7.5 7.5 0 0 1 9.4 5a7.5 7.5 0 1 0 9.6 9.6z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 6.5 5 10.5l4 4"/><path d="M5 10.5h9.5a4.5 4.5 0 0 1 0 9H11"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 20.5V4.5M6 5h10.5l-2 4 2 4H6"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4.5 5.5h15l-5.7 7v5.5l-3.6-1.8v-3.7z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 11A7.5 7.5 0 0 0 6 7.2L4.5 9"/><path d="M4.5 4.5V9H9M4.5 13A7.5 7.5 0 0 0 18 16.8l1.5-1.8"/><path d="M19.5 19.5V15H15"/></symbol>
+    <symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="10" cy="8.5" r="3.2"/><path d="M4 19.5c.7-3 3-4.8 6-4.8 1.4 0 2.6.4 3.6 1M18 13v6M15 16h6"/></symbol>
+    <symbol id="i-user-minus" viewBox="0 0 24 24"><circle cx="10" cy="8.5" r="3.2"/><path d="M4 19.5c.7-3 3-4.8 6-4.8 1.4 0 2.6.4 3.6 1M15 16h6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6.3v5.2c0 4.4-2.9 7.7-7 9-4.1-1.3-7-4.6-7-9V6.3z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4.5 7h9M17.5 7h2M4.5 12h3M11.5 12h8M4.5 17h11"/><circle cx="15.5" cy="7" r="2"/><circle cx="9.5" cy="12" r="2"/><circle cx="17.5" cy="17" r="2"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 7.5h11.5M15 4l3.5 3.5L15 11M17 16.5H5.5M9 13l-3.5 3.5L9 20"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M12 3.5 19.5 7.5v9L12 20.5 4.5 16.5v-9z"/><path d="M4.5 7.5 12 11.5l7.5-4M12 11.5v9"/></symbol>
+    <symbol id="i-merge" viewBox="0 0 24 24"><circle cx="7" cy="5.5" r="2"/><circle cx="7" cy="18.5" r="2"/><circle cx="17" cy="14" r="2"/><path d="M7 7.5v9M7 9c0 3 3.5 5 8 5"/></symbol>
+    <symbol id="i-gavel" viewBox="0 0 24 24"><path d="m13.5 4.5 6 6M11 7l6 6M12.2 5.8l-4.4 4.4 6 6 4.4-4.4M10.8 13.2 4 20"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- 왼쪽 공통 메뉴 -->
+  <nav class="nav" aria-label="주 메뉴">
+    <div class="brand">
+      <span class="brand-mark"><svg class="icon"><use href="#i-logo"/></svg></span>
+      <span><b>AI 회사</b><small>임시 이름</small></span>
+    </div>
+    <ul class="nav-list">
+      <li><a class="nav-item" href="#meeting" data-go="meeting"><svg class="icon"><use href="#i-chat"/></svg><span data-t="nav.meeting">회의실</span><span class="badge soft count" title="진행 중인 회의">1</span></a></li>
+      <li><a class="nav-item" href="#approvals" data-go="approvals"><svg class="icon"><use href="#i-inbox"/></svg><span data-t="nav.approvals">결재함</span><span class="badge count" title="결재 대기">3</span></a></li>
+      <li><a class="nav-item" href="#board" data-go="board"><svg class="icon"><use href="#i-board"/></svg><span data-t="nav.board">업무 보드</span></a></li>
+      <li><a class="nav-item" href="#reports" data-go="reports"><svg class="icon"><use href="#i-doc"/></svg><span data-t="nav.reports">보고서함</span></a></li>
+      <li><a class="nav-item" href="#people" data-go="people"><svg class="icon"><use href="#i-people"/></svg><span data-t="nav.people">인사·설정</span><span class="badge soft count" title="새 인사 변동">1</span></a></li>
+    </ul>
+    <div class="nav-foot">
+      <div>
+        <span class="field-label">말투</span>
+        <div class="seg" role="group" aria-label="말투">
+          <button data-tone="easy">쉬운 말</button><button data-tone="mid">중간</button><button data-tone="corp">회사 용어</button>
+        </div>
+      </div>
+      <div>
+        <span class="field-label">테마</span>
+        <div class="seg" role="group" aria-label="테마">
+          <button data-theme-set="dark"><svg class="icon sm"><use href="#i-moon"/></svg>어두움</button>
+          <button data-theme-set="light"><svg class="icon sm"><use href="#i-sun"/></svg>밝음</button>
+        </div>
+      </div>
+      <div class="owner">
+        <span class="avatar sm">나</span>
+        <span><b data-t="owner">대표</b><small>yjh2960</small></span>
+      </div>
+      <p class="mock-note">목업 · 모든 데이터는 예시입니다</p>
+    </div>
+  </nav>
+
+  <!-- ───────────── 회의실 ───────────── -->
+  <section class="screen screen-meeting" id="meeting" aria-label="회의실">
+    <aside class="list">
+      <div class="list-head"><h2 data-t="nav.meeting">회의실</h2><button class="btn sm primary"><svg class="icon sm"><use href="#i-plus"/></svg><span data-t="agenda.new">안건 상정</span></button></div>
+      <div class="list-body" data-group>
+        <div class="list-group" data-t="group.live">진행 중</div>
+        <button class="row" data-pick data-show="m-014" aria-selected="true">
+          <span class="row-top"><span class="dot c-ok" aria-hidden="true"></span><span class="row-title">토론자 파일 읽기 권한 범위</span></span>
+          <span class="row-sub" data-t="m014.sub">#014 · 2R · Gemini 작성 중</span>
+        </button>
+        <div class="list-group" data-t="pending">결재 대기</div>
+        <button class="row" data-pick data-show="m-013">
+          <span class="row-top"><span class="row-title">회의 기록 저장 방식: JSONL vs SQLite</span></span>
+          <span class="row-sub">#013 · <span class="tag warn" data-t="pending">결재 대기</span></span>
+        </button>
+        <div class="list-group" data-t="group.ended">종료된 회의</div>
+        <button class="row" data-pick>
+          <span class="row-top"><span class="row-title">직무 설명서 출력 형식</span></span>
+          <span class="row-sub" data-t="m012.sub">#012 · 승인됨 · 어제</span>
+        </button>
+        <button class="row" data-pick>
+          <span class="row-top"><span class="row-title">에이전트 어댑터 구조: SDK vs CLI</span></span>
+          <span class="row-sub" data-t="m011.sub">#011 · 승인됨 · 12월 18일</span>
+        </button>
+        <button class="row" data-pick>
+          <span class="row-top"><span class="row-title">결재 알림 방식</span></span>
+          <span class="row-sub" data-t="m010.sub">#010 · 반려 · 12월 17일</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- #014 진행 중 -->
+    <div class="meeting-work" data-detail="m-014">
+      <header class="head">
+        <div style="min-width:0;flex:1">
+          <h1>토론자에게 파일 읽기 권한을 어디까지 줄까?</h1>
+          <div class="meta"><span>#014</span><span class="sep"></span><span><span data-t="chair">의장</span> Claude (opus)</span><span class="sep"></span><span><span data-t="debaters">토론자</span> Claude (sonnet) · Codex · Gemini</span></div>
+          <div class="meta"><span><span data-t="constraint">대표 제약</span>: 토론 중 인터넷 접근 없음</span></div>
+          <div class="stage" aria-label="진행 단계">
+            <span class="stage-step done"><span class="pip"><svg class="icon"><use href="#i-check"/></svg></span><span data-t="stage.submit">안건 상정</span></span>
+            <span class="stage-line done"></span>
+            <span class="stage-step done"><span class="pip"><svg class="icon"><use href="#i-check"/></svg></span><span data-t="stage.r1">1R 독립 답변</span></span>
+            <span class="stage-line done"></span>
+            <span class="stage-step now" aria-current="step"><span class="pip"></span><span data-t="stage.r2">2R 반박</span></span>
+            <span class="stage-line"></span>
+            <span class="stage-step"><span class="pip"></span><span data-t="stage.r3">3R 반박</span></span>
+            <span class="stage-line"></span>
+            <span class="stage-step"><span class="pip"></span><span data-t="stage.verdict">의장 판정</span></span>
+            <span class="stage-line"></span>
+            <span class="stage-step"><span class="pip"></span><span data-t="stage.approve">대표 결재</span></span>
+          </div>
+        </div>
+        <div class="head-side">
+          <div class="meeting-controls" role="group" aria-label="회의 전체 조작">
+            <button class="btn sm"><svg class="icon sm"><use href="#i-plus"/></svg><span data-t="round.add">라운드 추가</span></button>
+            <button class="btn sm"><svg class="icon sm"><use href="#i-flag"/></svg><span data-t="conclude.now">조기 결론</span></button>
+            <button class="btn sm"><svg class="icon sm"><use href="#i-pause"/></svg><span data-t="pause">일시정지</span></button>
+          </div>
+          <div class="budget">
+            <span class="budget-label"><span data-t="budget">회의 예산</span> <b class="num"><span data-t="calls">호출</span> 9 / 20</b></span>
+            <div class="meter" aria-hidden="true"><i style="width:45%"></i></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="meeting-split">
+        <div class="convo">
+          <div class="msgs" aria-live="polite">
+            <div class="round-divider"><span><span data-t="round1.full">1라운드 · 독립 답변</span> · 14:30</span></div>
+            <details class="expand">
+              <summary><svg class="icon sm chev"><use href="#i-chev"/></svg><span><span data-t="round1.answers">독립 답변</span> 3개</span><small>서로의 답을 보지 않고 제출</small></summary>
+              <div class="expand-body">
+                <p><b class="c-claude">Claude (sonnet) · A안</b>: 대표가 회의마다 고른 파일만 읽는다.</p>
+                <p><b class="c-codex">Codex · B안</b>: 작업 폴더 전체를 읽되, 비밀 파일 차단 목록을 엔진이 강제한다.</p>
+                <p><b class="c-gemini">Gemini · C안</b>: 폴더 전체에 외부 문서 검색까지 허용한다.</p>
+              </div>
+            </details>
+            <div class="msg chair">
+              <span class="avatar av-chair">의</span>
+              <div>
+                <div class="msg-head"><b data-t="chair">의장</b><span class="tag outline">Claude (opus)</span><time>14:34</time></div>
+                <div class="msg-body">
+                  <p>1라운드를 정리했습니다. 세 안 모두 <b>읽기 전용</b>에는 동의합니다. C안은 "인터넷 접근 없음" 제약과 충돌해 제외했습니다.</p>
+                  <p><b>2라운드 질문:</b> 작업 폴더 전체를 읽게 하면 <code>.env</code> 같은 비밀 파일은 어떻게 확실히 막을 수 있나요?</p>
+                </div>
+              </div>
+            </div>
+            <div class="round-divider"><span><span data-t="round2.full">2라운드 · 반박</span> · 14:35</span></div>
+            <div class="msg">
+              <span class="avatar av-codex">Cx</span>
+              <div>
+                <div class="msg-head"><b>Codex</b><span class="tag outline">B안</span><time>14:36</time></div>
+                <div class="msg-body">
+                  <p>차단은 AI에게 맡기지 않고 엔진이 합니다. 파일을 넘기기 전에 <code>.env*</code>, <code>*.pem</code>, <code>.git/</code>, 그리고 <code>.gitignore</code>에 걸린 파일을 빼면 됩니다.</p>
+                  <p><b>A안 약점:</b> 대표가 미리 고른 파일 밖의 근거가 필요해지면 회의가 멈춥니다. 지난 회의 #013에서도 "엔진 언어 확인 안 함"이 미해결로 남았습니다.</p>
+                </div>
+              </div>
+            </div>
+            <div class="msg">
+              <span class="avatar av-claude">Cl</span>
+              <div>
+                <div class="msg-head"><b>Claude (sonnet)</b><span class="tag outline">A안</span><span class="tag ok">입장 변경</span><time>14:37</time></div>
+                <div class="msg-body">
+                  <p>B안의 지적을 받아들여 A안을 바꿉니다. <b>폴더 전체 읽기 + 엔진 차단 목록</b>에 동의하되, 읽은 파일 목록을 회의 기록에 반드시 남깁니다.</p>
+                  <ul><li>바꾼 이유: 파일을 미리 고르는 방식은 대표의 일을 늘립니다.</li><li>실패 조건: <code>.gitignore</code>가 없는 폴더에서는 차단 목록이 비게 됩니다.</li></ul>
+                </div>
+              </div>
+            </div>
+            <div class="msg owner-msg">
+              <span class="avatar">나</span>
+              <div>
+                <div class="msg-head"><b data-t="owner">대표</b><span class="tag outline">지시</span><time>14:38</time></div>
+                <div class="msg-body"><p>비밀 파일은 어떤 경우에도 읽히면 안 됩니다. <code>.gitignore</code>가 없을 때의 기본값까지 정해 주세요.</p></div>
+              </div>
+            </div>
+            <div class="msg">
+              <span class="avatar av-gemini">G</span>
+              <div>
+                <div class="msg-head"><b>Gemini</b><span class="tag outline">C안</span><time>작성 중</time></div>
+                <div class="msg-body"><p>대표 지시를 반영하면, <code>.gitignore</code>가 없을 때는 기본 차단 목록을 쓰고<span class="typing" aria-label="작성 중"><i></i><i></i><i></i></span></p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="composer">
+            <div class="composer-box">
+              <textarea rows="2" placeholder="회의에 지시를 보내거나, @로 특정 AI에게 질문하세요" aria-label="대표 지시"></textarea>
+              <div class="composer-actions">
+                <button class="btn ghost sm" title="특정 AI에게 질문 (@)"><svg class="icon sm"><use href="#i-at"/></svg><span data-t="ask">AI에게 질문</span></button>
+                <span class="spacer"></span>
+                <button class="btn primary sm"><svg class="icon sm"><use href="#i-send"/></svg><span data-t="send">지시 보내기</span></button>
+              </div>
+            </div>
+            <div class="composer-hint"><span><kbd>Enter</kbd> 보내기</span><span><kbd>Shift</kbd>+<kbd>Enter</kbd> 줄바꿈</span><span><kbd>Ctrl</kbd>+<kbd>.</kbd> <span data-t="pause">일시정지</span></span></div>
+          </div>
+        </div>
+
+        <aside class="board" aria-label="의장 상태판">
+          <div class="section-title"><span data-t="board">의장 상태판</span><span>14:34 갱신 · 익명</span></div>
+          <div class="board-block">
+            <h2><span data-t="compare">안 비교</span> <span class="count">3</span></h2>
+            <div class="option"><span class="option-id">A</span><div><p>폴더 전체 읽기 + 엔진 차단 목록, 읽은 파일은 기록</p><small>2R에서 B안 쪽으로 입장 변경</small></div></div>
+            <div class="option"><span class="option-id">B</span><div><p>폴더 전체 읽기 + 엔진이 비밀 파일 차단</p><small>근거: 파일을 넘기기 전에 엔진이 걸러냄</small></div></div>
+            <div class="option rejected"><span class="option-id">C</span><div><p>폴더 전체 + 외부 문서 검색</p><small class="c-danger"><span data-t="rejected">반려</span>: 인터넷 접근 없음 제약과 충돌</small></div></div>
+          </div>
+          <div class="board-block">
+            <h2><span data-t="agreed">합의된 점</span> <span class="count">2</span></h2>
+            <ul class="points">
+              <li><svg class="icon sm is-ok"><use href="#i-check"/></svg><span>토론자는 읽기 전용, 쓰기는 금지</span><small>1R</small></li>
+              <li><svg class="icon sm is-ok"><use href="#i-check"/></svg><span>비밀 파일 차단은 AI가 아니라 엔진이 강제</span><small>2R</small></li>
+            </ul>
+          </div>
+          <div class="board-block">
+            <h2><span data-t="open">남은 쟁점</span> <span class="count">2</span></h2>
+            <ul class="points">
+              <li><svg class="icon sm is-open"><use href="#i-alert"/></svg><span><code style="font:12.5px var(--mono)">.gitignore</code>가 없는 폴더의 기본 차단 목록</span><small data-t="owner.order">대표 지시</small>
+                <span class="issue-sides"><span>찬: 기본 목록(.env*, *.pem, 키 파일)을 엔진에 내장</span><span>반: 프로젝트마다 비밀 파일 이름이 달라 빠질 수 있음</span></span></li>
+              <li class="fresh"><svg class="icon sm is-open"><use href="#i-alert"/></svg><span>읽은 파일 목록을 결정 문서에도 넣을지</span><small>2R</small>
+                <span class="issue-sides"><span>찬: 대표가 근거를 바로 확인</span><span>반: 문서가 길어짐. 기록에만 남기면 충분</span></span></li>
+            </ul>
+          </div>
+          <div class="board-block">
+            <h2><span data-t="rejected">반려</span> <span class="count">1</span></h2>
+            <ul class="points"><li><svg class="icon sm is-no"><use href="#i-x"/></svg><span>C안: 외부 검색은 "인터넷 접근 없음" 제약 위반</span><small>1R</small></li></ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- #013 결재 대기 -->
+    <div class="meeting-work" data-detail="m-013" hidden>
+      <header class="head">
+        <div style="min-width:0;flex:1">
+          <h1>회의 기록 저장 방식: JSONL 파일 하나로 갈까, SQLite로 갈까?</h1>
+          <div class="meta"><span>#013</span><span class="sep"></span><span><span data-t="chair">의장</span> Claude (opus)</span><span class="sep"></span><span><span data-t="debaters">토론자</span> Claude (sonnet) · Codex</span></div>
+          <div class="meta"><span><span data-t="constraint">대표 제약</span>: 사용자 PC에서만 동작 · 데스크톱 앱이 실시간으로 읽어야 함</span></div>
+          <div class="stage" aria-label="진행 단계">
+            <span class="stage-step done"><span class="pip"><svg class="icon"><use href="#i-check"/></svg></span><span data-t="stage.submit">안건 상정</span></span>
+            <span class="stage-line done"></span>
+            <span class="stage-step done"><span class="pip"><svg class="icon"><use href="#i-check"/></svg></span><span data-t="stage.r1">1R 독립 답변</span></span>
+            <span class="stage-line done"></span>
+            <span class="stage-step done"><span class="pip"><svg class="icon"><use href="#i-check"/></svg></span><span data-t="stage.verdict">의장 판정</span></span>
+            <span class="stage-line done"></span>
+            <span class="stage-step now" aria-current="step"><span class="pip"></span><span data-t="stage.approve">대표 결재</span></span>
+          </div>
+        </div>
+        <div class="head-side">
+          <span class="tag warn"><svg class="icon"><use href="#i-clock"/></svg><span data-t="pending">결재 대기</span></span>
+          <div class="budget">
+            <span class="budget-label"><span data-t="budget">회의 예산</span> <b class="num"><span data-t="calls">호출</span> 4 / 10</b></span>
+            <div class="meter" aria-hidden="true"><i style="width:40%"></i></div>
+          </div>
+        </div>
+      </header>
+      <div class="meeting-split">
+        <div class="convo">
+          <div class="msgs">
+            <div class="round-divider"><span><span data-t="round1.full">1라운드 · 독립 답변</span> · 00:45</span></div>
+            <div class="msg">
+              <span class="avatar av-claude">Cl</span>
+              <div>
+                <div class="msg-head"><b>Claude (sonnet)</b><span class="tag outline">A안</span><time>00:45</time></div>
+                <div class="msg-body"><p>SQLite(WAL 모드)를 단일 진실 원천으로 쓰고, 사람이 읽거나 내보낼 JSONL은 필요할 때 export로 만든다.</p></div>
+              </div>
+            </div>
+            <div class="msg">
+              <span class="avatar av-codex">Cx</span>
+              <div>
+                <div class="msg-head"><b>Codex</b><span class="tag outline">B안</span><time>00:45</time></div>
+                <div class="msg-body"><p>회의 기록은 SQLite에 저장한다.</p></div>
+              </div>
+            </div>
+            <div class="msg chair">
+              <span class="avatar av-chair">의</span>
+              <div>
+                <div class="msg-head"><b data-t="chair">의장</b><span class="tag outline">Claude (opus)</span><time>00:46</time></div>
+                <div class="msg-body"><p>두 안 모두 SQLite를 골라 합의로 판단하고 조기 종료합니다. A안 채택을 제안하며, 구현 전에 SQLite 바인딩 확인을 조건으로 붙입니다.</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="composer"><p class="muted" style="font-size:13px" data-t="m013.ended">회의가 끝났습니다. 대표가 결재하면 PM이 업무를 나눕니다.</p></div>
+        </div>
+        <aside class="board" aria-label="의장 판정">
+          <div class="section-title"><span data-t="verdict">의장 판정</span><span>00:46 · 익명 채점</span></div>
+          <div class="decision-call">
+            <p><b data-t="m013.call">A안 채택 제안이 대표 결정을 기다립니다.</b></p>
+            <div><a class="btn primary" href="#approvals" data-go="approvals" data-show="ap-013"><svg class="icon sm"><use href="#i-inbox"/></svg><span data-t="go.approve">결재하기</span></a></div>
+          </div>
+          <div class="board-block">
+            <h2><span data-t="compare">안 비교</span> <span class="count">2</span></h2>
+            <div class="option win"><span class="option-id">A</span><div><p>SQLite(WAL) 단일 파일 + 필요 시 JSONL 내보내기</p><div class="option-score"><b class="num">38</b>/ 50 · WAL·커밋 단위 가시성을 구체적으로 제시</div></div></div>
+            <div class="option"><span class="option-id">B</span><div><p>SQLite 저장</p><div class="option-score"><b class="num">26</b>/ 50 · 방향은 맞지만 WAL·스키마 미제시</div></div></div>
+          </div>
+          <div class="board-block">
+            <h2><span data-t="agreed">합의된 점</span> <span class="count">2</span></h2>
+            <ul class="points">
+              <li><svg class="icon sm is-ok"><use href="#i-check"/></svg><span>저장 방식은 SQLite</span><small>1R</small></li>
+              <li><svg class="icon sm is-ok"><use href="#i-check"/></svg><span>외부 서버 없이 PC에서만 동작</span><small>1R</small></li>
+            </ul>
+          </div>
+          <div class="board-block">
+            <h2><span data-t="open">남은 쟁점</span> <span class="count">2</span></h2>
+            <ul class="points">
+              <li><svg class="icon sm is-open"><use href="#i-alert"/></svg><span>엔진·앱 런타임에서 SQLite 바인딩을 쓸 수 있는가</span><small>T-023 확인 중</small></li>
+              <li><svg class="icon sm is-open"><use href="#i-alert"/></svg><span>JSONL 내보내기를 1차 범위에 넣을지</span><small data-t="owner.decide">대표 결정</small></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── 결재함 ───────────── -->
+  <section class="screen screen-approvals" id="approvals" aria-label="결재함">
+    <aside class="list">
+      <div class="list-head"><h2 data-t="nav.approvals">결재함</h2><button class="icon-btn" title="필터"><svg class="icon"><use href="#i-filter"/></svg></button></div>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true"><span data-t="pending">결재 대기</span> <span class="badge count">3</span></button>
+        <button class="tab" role="tab" aria-selected="false"><span data-t="handled">처리됨</span></button>
+      </div>
+      <div class="list-body" data-group style="gap:6px;padding-top:10px">
+        <button class="row ap-row danger" data-pick data-show="ap-danger">
+          <span class="ap-kind danger"><svg class="icon"><use href="#i-package"/></svg></span>
+          <span style="display:grid;gap:3px;min-width:0">
+            <span class="row-top"><span class="tag danger" data-t="kind.danger">위험 명령</span><span class="row-sub" style="margin-left:auto">12분째 멈춤</span></span>
+            <span class="row-title">패키지 설치: better-sqlite3</span>
+            <span class="row-sub" data-t="ap.danger.sub">Codex · 업무 T-023 · 결재 전까지 작업 정지</span>
+          </span>
+        </button>
+        <button class="row ap-row" data-pick data-show="ap-013" aria-selected="true">
+          <span class="ap-kind"><svg class="icon"><use href="#i-gavel"/></svg></span>
+          <span style="display:grid;gap:3px;min-width:0">
+            <span class="row-top"><span class="tag" data-t="kind.conclusion">회의 결론</span><span class="row-sub" style="margin-left:auto">오늘 00:46</span></span>
+            <span class="row-title">회의 기록은 SQLite(WAL)로 저장</span>
+            <span class="row-sub" data-t="ap.013.sub">의장 · 안건 #013 · 기다리는 업무 3개</span>
+          </span>
+        </button>
+        <button class="row ap-row" data-pick>
+          <span class="ap-kind"><svg class="icon"><use href="#i-merge"/></svg></span>
+          <span style="display:grid;gap:3px;min-width:0">
+            <span class="row-top"><span class="tag" data-t="kind.merge">병합</span><span class="row-sub" style="margin-left:auto">오늘 13:59</span></span>
+            <span class="row-title">T-021 공통 AgentAdapter 인터페이스</span>
+            <span class="row-sub" data-t="ap.merge.sub">의장 · 리뷰 통과 · 파일 6개 +312 −40</span>
+          </span>
+        </button>
+        <button class="row ap-row held" data-pick>
+          <span class="ap-kind"><svg class="icon"><use href="#i-clock"/></svg></span>
+          <span style="display:grid;gap:3px;min-width:0">
+            <span class="row-top"><span class="tag outline" data-t="hold">보류</span><span class="row-sub" style="margin-left:auto">내일 09:00 다시 알림</span></span>
+            <span class="row-title" data-t="ap.held.title">회의 결론 #009: 회고 주기는 안건마다</span>
+            <span class="row-sub" data-t="ap.held.sub">의장 · 기다리는 업무 없음</span>
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- 회의 결론 #013 -->
+    <div class="ap-detail" data-detail="ap-013">
+      <header class="head">
+        <div>
+          <h1>회의 기록 저장 방식: JSONL 파일 하나로 갈까, SQLite로 갈까?</h1>
+          <div class="meta"><span class="tag" data-t="kind.conclusion">회의 결론</span><span><span data-t="agenda">안건</span> #013</span><span class="sep"></span><span><span data-t="submitter">상신자</span>: <span data-t="chair">의장</span> Claude (opus)</span><span class="sep"></span><span>오늘 00:46</span></div>
+        </div>
+      </header>
+      <div class="ap-body">
+        <div>
+          <p class="summary-line">A안 채택 제안: 회의 기록은 SQLite(WAL 모드) 단일 파일에 이벤트 로그형으로 저장합니다. JSONL 내보내기는 대표가 필요하다고 할 때만 1차 범위에 넣습니다.</p>
+          <div class="meta" style="margin-top:8px"><span><span data-t="adopted">채택</span> A안 · 38 / 50점</span><span class="sep"></span><span>1 / 2라운드, 합의로 조기 종료</span><span class="sep"></span><span><span data-t="calls">호출</span> 4회</span></div>
+        </div>
+        <div class="risk-line"><svg class="icon sm"><use href="#i-alert"/></svg><span><b><span data-t="main.risk">주요 위험</span>:</b> 앱 런타임에서 SQLite 네이티브 모듈을 빌드·배포하지 못하면 이 결론이 무너집니다. 확인 업무 T-023이 진행 중입니다.</span></div>
+        <div class="waiting-on"><svg class="icon sm"><use href="#i-clock"/></svg><span data-t="ap.waiting">이 결재를 기다리는 업무 3개: 저장 계층 구현 외 2개</span></div>
+        <div>
+          <div class="section-title" data-t="scorecard">채점표 (작성자 비공개 채점)</div>
+          <table class="score-table">
+            <thead><tr><th>안</th><th>정확성</th><th>실현 가능성</th><th>비용</th><th>위험</th><th>근거</th><th>합계</th></tr></thead>
+            <tbody>
+              <tr class="win"><td>A안 · Claude (sonnet)</td><td>8</td><td>7</td><td>7</td><td>8</td><td>8</td><td class="total">38</td></tr>
+              <tr><td>B안 · Codex</td><td>7</td><td>5</td><td>4</td><td>5</td><td>5</td><td class="total">26</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div class="section-title" data-t="dissent">가장 강한 반대 의견</div>
+          <p style="max-width:70ch">앱 쪽에서 SQLite 네이티브 모듈을 빌드·배포하지 못하면 실시간 읽기 근거가 무너지고, JSONL과 파일 꼬리 읽기가 오히려 단순할 수 있다.</p>
+        </div>
+        <details class="expand">
+          <summary><svg class="icon sm chev"><use href="#i-chev"/></svg><span data-t="todo">할 일 초안</span><small>6개</small></summary>
+          <div class="expand-body"><ol>
+            <li>[개발] 엔진·앱 런타임의 SQLite 바인딩과 WAL 지원 확인 (T-023 진행 중)</li>
+            <li>[대표] JSONL 내보내기가 필요한지 결정</li>
+            <li>[개발] 이벤트 로그형 스키마와 인덱스 설계</li>
+            <li>[개발] WAL 모드 + 라운드 단위 트랜잭션 저장 계층 구현</li>
+            <li>[개발] DB 위치를 로컬 앱 데이터 폴더로 고정</li>
+            <li>[리뷰/QA] 쓰는 중 동시 읽기, 강제 종료 후 복구 테스트</li>
+          </ol></div>
+        </details>
+        <details class="expand">
+          <summary><svg class="icon sm chev"><use href="#i-chev"/></svg><span data-t="decision.full">결정 문서 전문</span><small>decision.md</small></summary>
+          <div class="expand-body"><p>결론 · 채점 근거 · 합의된 점 · 남은 쟁점 · 작성자 공개 표가 들어 있습니다.</p></div>
+        </details>
+        <details class="expand">
+          <summary><svg class="icon sm chev"><use href="#i-chev"/></svg><span data-t="minutes">회의록</span><small>발언 2 · 상태판 1 · 판정 1</small></summary>
+          <div class="expand-body"><p>1라운드 독립 답변에서 두 안 모두 SQLite를 골라 의장이 합의로 판단했습니다.</p></div>
+        </details>
+      </div>
+      <footer class="decide">
+        <button class="btn primary"><svg class="icon sm"><use href="#i-check"/></svg><span data-t="approve">승인</span> <kbd>A</kbd></button>
+        <button class="btn"><svg class="icon sm"><use href="#i-undo"/></svg><span data-t="revise">수정 요청</span></button>
+        <button class="btn danger"><svg class="icon sm"><use href="#i-x"/></svg><span data-t="reject">반려</span></button>
+        <button class="btn ghost"><svg class="icon sm"><use href="#i-clock"/></svg><span data-t="hold">보류</span><svg class="icon sm"><use href="#i-down"/></svg></button>
+        <span class="spacer"></span>
+        <span class="decide-note" data-t="note.conclusion">승인하면 PM이 할 일 초안을 업무로 나눕니다</span>
+      </footer>
+    </div>
+
+    <!-- 위험 명령 -->
+    <div class="ap-detail" data-detail="ap-danger" hidden>
+      <header class="head">
+        <div>
+          <h1>패키지 설치: better-sqlite3</h1>
+          <div class="meta"><span class="tag danger" data-t="kind.danger">위험 명령</span><span><span data-t="submitter">상신자</span>: Codex</span><span class="sep"></span><span><span data-t="task">업무</span> T-023</span><span class="sep"></span><span class="c-danger">12분째 멈춤</span></div>
+        </div>
+      </header>
+      <div class="ap-body">
+        <div>
+          <div class="section-title" data-t="cmd.run">실행 명령</div>
+          <div class="cmd-block"><span class="muted">C:\ai\packages\engine 에서</span>npm install better-sqlite3@12.4.1</div>
+        </div>
+        <dl class="kv">
+          <dt data-t="reason">사유</dt><dd>결정 #013의 조건: 구현 전에 SQLite 바인딩과 WAL 지원이 이 PC에서 동작하는지 확인해야 합니다.</dd>
+          <dt data-t="impact">영향 범위</dt><dd><code>packages/engine/package.json</code>, <code>package-lock.json</code>, <code>node_modules/</code>에 네이티브 모듈 설치. npm 레지스트리에서 내려받습니다.</dd>
+          <dt data-t="context">작업 맥락</dt><dd><a href="#board" data-go="board">T-023 SQLite 바인딩·WAL 확인</a> · <span data-t="reviewer">리뷰어</span> Gemini</dd>
+        </dl>
+        <div class="risk-line"><svg class="icon sm"><use href="#i-alert"/></svg><span>설치 스크립트가 실행되는 패키지입니다. 승인 전에 버전과 출처를 확인하세요.</span></div>
+      </div>
+      <footer class="decide">
+        <button class="btn primary"><svg class="icon sm"><use href="#i-check"/></svg><span data-t="approve">승인</span></button>
+        <button class="btn danger"><svg class="icon sm"><use href="#i-x"/></svg><span data-t="reject">반려</span></button>
+        <span class="spacer"></span>
+        <span class="decide-note" data-t="note.danger">승인 즉시 실행됩니다. 결재 전까지 해당 업무는 정지 상태입니다</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ───────────── 업무 보드 ───────────── -->
+  <section class="screen screen-board" id="board" aria-label="업무 보드">
+    <div class="board-main">
+      <header class="head">
+        <div>
+          <h1 data-t="nav.board">업무 보드</h1>
+          <div class="meta"><span><span data-t="agenda">안건</span> 2개</span><span class="sep"></span><span><span data-t="task">업무</span> 11개</span><span class="sep"></span><span>PM Claude (haiku)</span></div>
+        </div>
+      </header>
+      <div class="filters">
+        <select class="text" aria-label="안건"><option data-t="agenda.all">모든 안건</option><option>#011 에이전트 어댑터 구현</option><option>#013 회의 기록 저장</option></select>
+        <span class="muted" style="font-size:12.5px;margin-left:6px" data-t="assignee">담당</span>
+        <button class="chip" aria-pressed="true"><span class="dot c-codex"></span>Codex</button>
+        <button class="chip" aria-pressed="true"><span class="dot c-codex"></span>Codex-2</button>
+        <button class="chip" aria-pressed="true"><span class="dot c-claude"></span>Claude</button>
+        <button class="chip" aria-pressed="true"><span class="dot c-gemini"></span>Gemini</button>
+        <button class="chip" aria-pressed="false" style="margin-left:auto"><svg class="icon sm"><use href="#i-alert"/></svg><span data-t="only.blocked">차질 업무만</span></button>
+      </div>
+      <div class="columns" data-group>
+        <div class="col">
+          <div class="col-head"><span data-t="col.todo">대기</span><span class="count">3</span><button class="icon-btn" title="업무 추가" aria-label="업무 추가"><svg class="icon sm"><use href="#i-plus"/></svg></button></div>
+          <button class="card" data-pick><span class="card-id">T-025 · <span data-t="prio">우선</span>&nbsp;1</span><span class="card-title">중단 시 프로세스 트리 종료 테스트</span><span class="card-foot"><span class="names"><span class="person"><span class="dot c-claude"></span>Claude</span></span></span></button>
+          <button class="card" data-pick><span class="card-id">T-026 · <span data-t="prio">우선</span>&nbsp;2</span><span class="card-title">Antigravity(agy) 연결 방법 조사</span><span class="card-foot"><span class="names">배정 전</span></span></button>
+          <button class="card" data-pick><span class="card-id">T-027 · <span data-t="prio">우선</span>&nbsp;3</span><span class="card-title">호출 사용량을 회고에 집계</span><span class="card-foot"><span class="names">배정 전</span></span></button>
+        </div>
+        <div class="col">
+          <div class="col-head"><span data-t="col.doing">진행</span><span class="count">2</span></div>
+          <button class="card blocked" data-pick>
+            <span class="card-id">T-023 · #013 · <span data-t="prio">우선</span>&nbsp;1</span>
+            <span class="card-title">SQLite 바인딩·WAL 지원 확인</span>
+            <span class="tag warn"><svg class="icon"><use href="#i-alert"/></svg><span data-t="blocked.install">막힘: 패키지 설치 결재 대기</span></span>
+            <span class="card-foot"><span class="names"><span class="person"><span class="dot c-codex"></span>Codex</span> · <span data-t="reviewer.short">리뷰</span> <span class="person"><span class="dot c-gemini"></span>Gemini</span></span></span>
+          </button>
+          <button class="card" data-pick aria-selected="true">
+            <span class="card-id">T-024 · #011 · <span data-t="prio">우선</span>&nbsp;2</span>
+            <span class="card-title">이벤트 로그 재생 시 순서 보존</span>
+            <span class="activity"><span class="live" aria-hidden="true"></span><span class="what">테스트 다시 실행 중</span><time class="num">2분</time></span>
+            <span class="card-foot"><span class="names"><span class="person"><span class="dot c-codex"></span>Codex-2</span> · <span data-t="reviewer.short">리뷰</span> <span class="person"><span class="dot c-claude"></span>Claude</span></span></span>
+          </button>
+        </div>
+        <div class="col">
+          <div class="col-head"><span data-t="col.review">검수</span><span class="count">2</span></div>
+          <button class="card" data-pick>
+            <span class="card-id">T-021 · #011 · <span data-t="prio">우선</span>&nbsp;1</span>
+            <span class="card-title">공통 AgentAdapter 인터페이스</span>
+            <span class="tag warn"><svg class="icon"><use href="#i-inbox"/></svg><span data-t="pending">결재 대기</span></span>
+            <span class="card-foot"><span class="names"><span class="person"><span class="dot c-codex"></span>Codex</span> · <span data-t="reviewer.short">리뷰</span> <span class="person"><span class="dot c-claude"></span>Claude</span></span></span>
+          </button>
+          <button class="card" data-pick>
+            <span class="card-id">T-022 · #011 · <span data-t="prio">우선</span>&nbsp;2</span>
+            <span class="card-title">형식이 틀린 응답 재요청</span>
+            <span class="activity"><span class="live" aria-hidden="true"></span><span class="what">Claude가 리뷰 중</span><time class="num">1분</time></span>
+            <span class="card-foot"><span class="names"><span class="person"><span class="dot c-codex"></span>Codex</span> · <span data-t="reviewer.short">리뷰</span> <span class="person"><span class="dot c-claude"></span>Claude</span></span></span>
+          </button>
+        </div>
+        <div class="col">
+          <div class="col-head"><span data-t="col.done">완료</span><span class="count">4</span></div>
+          <button class="card done" data-pick><span class="card-id">T-020</span><span class="card-title">Codex 어댑터: 읽기 전용 실행</span><span class="card-foot"><span class="names">Codex · 어제</span></span></button>
+          <button class="card done" data-pick><span class="card-id">T-019</span><span class="card-title">Claude 어댑터: 플러그인 없이 실행</span><span class="card-foot"><span class="names">Claude · 어제</span></span></button>
+          <button class="card done" data-pick><span class="card-id">T-018</span><span class="card-title">회의 예산(호출 수 상한)</span><span class="card-foot"><span class="names">Codex · 12월 18일</span></span></button>
+          <span class="more-link">이전 완료 1개 더 보기</span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="ticket" aria-label="업무 상세">
+      <div class="ticket-head">
+        <div class="inline" style="justify-content:space-between"><span class="card-id">T-024 · #011 · <span data-t="prio">우선</span>&nbsp;2</span><button class="icon-btn" title="닫기" aria-label="닫기"><svg class="icon"><use href="#i-x"/></svg></button></div>
+        <h2>이벤트 로그 재생 시 순서 보존</h2>
+        <div class="inline"><span class="tag ok"><span class="dot"></span><span data-t="col.doing">진행</span></span><span class="tag outline"><span data-t="agenda">안건</span> #011</span></div>
+      </div>
+      <dl class="ticket-strip">
+        <dt data-t="assignee">담당</dt><dd><b class="c-codex">Codex-2</b> (gpt-6-luna) · <span data-t="path.ai">AI가 고용</span></dd>
+        <dt data-t="reviewer">리뷰어</dt><dd><b class="c-claude">Claude</b> (sonnet)</dd>
+        <dt data-t="done.when">완료 기준</dt><dd>같은 시각 이벤트도 기록 순서대로 재생, 테스트 통과</dd>
+        <dt data-t="branch">브랜치</dt><dd><code>agent/codex-2/T-024</code></dd>
+      </dl>
+      <div class="tabs" role="tablist" style="border:0">
+        <button class="tab" role="tab" aria-selected="true"><svg class="icon sm"><use href="#i-terminal"/></svg><span data-t="tab.process">작업 과정</span></button>
+        <button class="tab" role="tab" aria-selected="false"><span data-t="tab.changes">변경 내용</span> <span class="badge soft count">2</span></button>
+        <button class="tab" role="tab" aria-selected="false"><span data-t="tab.report">보고서</span></button>
+        <button class="tab" role="tab" aria-selected="false"><span data-t="tab.review">리뷰 의견</span></button>
+      </div>
+      <div class="log" aria-live="polite">
+        <div class="l"><span class="t">14:36:05</span><span>읽음 packages/engine/src/eventlog.ts</span></div>
+        <div class="l"><span class="t">14:36:09</span><span>읽음 packages/engine/src/replay.ts</span></div>
+        <div class="l"><span class="t">14:37:40</span><span>수정 packages/engine/src/replay.ts (+18)</span></div>
+        <div class="l"><span class="t">14:38:02</span><span class="cmd">npm test</span></div>
+        <div class="l"><span class="t">14:38:15</span><span class="fail">✗ 같은 시각 이벤트 순서 보존: 3번째 이벤트가 뒤바뀜</span></div>
+        <div class="l"><span class="t">14:38:15</span><span class="pass">✓ 11개 통과 · ✗ 1개 실패</span></div>
+        <div class="l"><span class="t">14:38:31</span><span class="note">원인: 같은 시각 이벤트의 정렬 기준이 없음. 줄 번호를 순서 열로 추가합니다.</span></div>
+        <div class="l"><span class="t">14:39:10</span><span>수정 packages/engine/src/replay.ts (+4 −1)</span></div>
+        <div class="l"><span class="t">14:39:12</span><span class="cmd">npm test</span></div>
+        <div class="l"><span class="t">14:39:13</span><span>테스트 실행 중<span class="typing"><i></i><i></i><i></i></span></span></div>
+      </div>
+      <div class="ticket-foot">
+        <div class="composer-box">
+          <textarea rows="1" placeholder="Codex-2에게 지시" aria-label="담당 AI에게 지시"></textarea>
+          <button class="btn primary sm"><svg class="icon sm"><use href="#i-send"/></svg><span data-t="send">보내기</span></button>
+        </div>
+        <div class="row-actions">
+          <button class="btn sm"><svg class="icon sm"><use href="#i-stop"/></svg><span data-t="stop">중단</span></button>
+          <button class="btn sm"><svg class="icon sm"><use href="#i-swap"/></svg><span data-t="swap.assignee">담당자 교체</span></button>
+          <button class="btn sm ghost"><svg class="icon sm"><use href="#i-flag"/></svg><span data-t="priority">우선순위</span></button>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ───────────── 보고서함 ───────────── -->
+  <section class="screen screen-reports" id="reports" aria-label="보고서함">
+    <aside class="list">
+      <div class="list-head"><h2 data-t="nav.reports">보고서함</h2><span class="muted" style="font-size:12.5px">문서 47개</span></div>
+      <div class="search">
+        <label class="search-box"><svg class="icon sm"><use href="#i-search"/></svg><input class="text" type="search" placeholder="제목·본문 검색" aria-label="보고서 검색"></label>
+        <div class="filter-row">
+          <button class="chip" aria-pressed="true">전체</button>
+          <button class="chip" aria-pressed="false" data-t="doc.report">작업 보고서</button>
+          <button class="chip" aria-pressed="false" data-t="doc.decision">결정 문서</button>
+          <button class="chip" aria-pressed="false" data-t="doc.retro">회고</button>
+          <button class="chip" aria-pressed="false"><svg class="icon sm"><use href="#i-filter"/></svg><span data-t="filter.more">안건 · AI · 기간</span></button>
+        </div>
+      </div>
+      <div class="list-body" data-group>
+        <div class="list-group">오늘</div>
+        <button class="row rep-row" data-pick aria-selected="true">
+          <span class="rep-kind"><svg class="icon sm"><use href="#i-refresh"/></svg></span>
+          <span style="display:grid;gap:2px;min-width:0"><span class="row-top"><span class="row-title">안건 #011 회고: 어댑터 구현</span><span class="row-sub">14:40</span></span><span class="rep-summary">업무 9개 중 7개 완료. 재요청 규칙 덕분에 형식 오류가 회의를 멈추지 않음. Codex가 다른 안건 결재를 기다리는 사이 Codex-2 고용.</span><span class="row-sub"><span class="dot c-pm"></span>PM · <span data-t="doc.retro">회고</span></span></span>
+        </button>
+        <button class="row rep-row" data-pick>
+          <span class="rep-kind"><svg class="icon sm"><use href="#i-terminal"/></svg></span>
+          <span style="display:grid;gap:2px;min-width:0"><span class="row-top"><span class="row-title">T-022 형식이 틀린 응답 재요청</span><span class="row-sub">13:58</span></span><span class="rep-summary">결과 성공. 재요청 1회 후에도 실패하면 원문을 기록하고 회의 계속. 테스트 11개 통과.</span><span class="row-sub"><span class="dot c-codex"></span>Codex · <span data-t="doc.report">작업 보고서</span></span></span>
+        </button>
+        <button class="row rep-row" data-pick>
+          <span class="rep-kind"><svg class="icon sm"><use href="#i-gavel"/></svg></span>
+          <span style="display:grid;gap:2px;min-width:0"><span class="row-top"><span class="row-title">#013 회의 기록 저장 방식</span><span class="row-sub">00:46</span></span><span class="rep-summary">A안(SQLite WAL) 채택 제안, 38 대 26점. 결재 대기.</span><span class="row-sub"><span class="dot c-chair"></span><span data-t="chair">의장</span> · <span data-t="doc.decision">결정 문서</span></span></span>
+        </button>
+        <div class="list-group">어제</div>
+        <button class="row rep-row" data-pick>
+          <span class="rep-kind"><svg class="icon sm"><use href="#i-terminal"/></svg></span>
+          <span style="display:grid;gap:2px;min-width:0"><span class="row-top"><span class="row-title">T-020 Codex 어댑터</span><span class="tag warn">부분 성공</span></span><span class="rep-summary">읽기 전용 실행 완료. 기본 모델이 계정에서 지원되지 않아 모델을 지정해야 함. 발견 사항으로 보고.</span><span class="row-sub"><span class="dot c-codex"></span>Codex · <span data-t="doc.report">작업 보고서</span></span></span>
+        </button>
+        <button class="row rep-row" data-pick>
+          <span class="rep-kind"><svg class="icon sm"><use href="#i-gavel"/></svg></span>
+          <span style="display:grid;gap:2px;min-width:0"><span class="row-top"><span class="row-title">#012 직무 설명서 출력 형식</span><span class="row-sub">16:12</span></span><span class="rep-summary">직책마다 JSON 출력, 엔진이 화면·기록에 그대로 사용. 승인됨.</span><span class="row-sub"><span class="dot c-chair"></span><span data-t="chair">의장</span> · <span data-t="doc.decision">결정 문서</span></span></span>
+        </button>
+      </div>
+    </aside>
+
+    <article class="doc">
+      <div class="doc-inner">
+        <nav class="chain" aria-label="연결된 기록">
+          <a href="#meeting" data-go="meeting"><svg class="icon sm"><use href="#i-chat"/></svg><span data-t="agenda">안건</span>&nbsp;#011</a><svg class="icon sm"><use href="#i-chev"/></svg>
+          <a href="#reports"><svg class="icon sm"><use href="#i-gavel"/></svg><span data-t="doc.decision">결정 문서</span></a><svg class="icon sm"><use href="#i-chev"/></svg>
+          <a href="#approvals" data-go="approvals"><svg class="icon sm"><use href="#i-check"/></svg><span data-t="chain.approved">대표 승인 12월 18일</span></a><svg class="icon sm"><use href="#i-chev"/></svg>
+          <a href="#board" data-go="board"><svg class="icon sm"><use href="#i-board"/></svg>업무 T-018 ~ T-027</a>
+        </nav>
+        <h1>안건 #011 회고: 에이전트 어댑터 구현</h1>
+        <div class="meta"><span><span class="dot c-pm"></span> PM Claude (haiku)</span><span class="sep"></span><span>오늘 14:40</span><span class="sep"></span><span>기간 12월 18일 ~ 오늘</span><span class="sep"></span><a href="#reports" style="font-size:12.5px">파일 위치 열기</a></div>
+
+        <h2>잘된 점</h2>
+        <ul>
+          <li>형식이 틀린 응답을 한 번 다시 요청하는 규칙으로, 회의가 형식 오류 때문에 멈춘 적이 없습니다.</li>
+          <li>교차 검토에서 Claude가 T-020의 테스트 누락(중단 시 종료)을 잡아 T-025로 분리했습니다.</li>
+        </ul>
+        <h2>문제</h2>
+        <ul>
+          <li>Codex가 다른 안건(#013)의 확인 업무 T-023에서 패키지 설치 결재를 기다리는 동안 이 안건의 업무가 쌓여, PM이 Codex-2를 고용했습니다.</li>
+          <li>Codex의 기본 모델이 계정에서 지원되지 않아 첫 실행이 실패했습니다.</li>
+        </ul>
+        <h2>개선점</h2>
+        <ul>
+          <li>패키지 설치가 필요한 업무는 시작 전에 결재를 묶어서 받습니다.</li>
+          <li>연결 상태 확인에 "기본 모델 지원 여부"를 추가합니다.</li>
+        </ul>
+
+        <h2>AI별 사용량</h2>
+        <table class="usage-table">
+          <thead><tr><th>직원</th><th>역할</th><th class="n">호출</th><th class="n">출력 토큰</th><th>비중</th><th>구독 한도</th></tr></thead>
+          <tbody>
+            <tr><td><span class="dot c-codex"></span> Codex</td><td>개발</td><td class="n">31</td><td class="n">48,200</td><td><div class="bar"><i style="width:38%;background:var(--codex)"></i></div></td><td class="muted">한도 정보 없음</td></tr>
+            <tr><td><span class="dot c-claude"></span> Claude (sonnet)</td><td>개발·리뷰</td><td class="n">22</td><td class="n">36,900</td><td><div class="bar"><i style="width:27%;background:var(--claude)"></i></div></td><td class="muted">한도 정보 없음</td></tr>
+            <tr><td><span class="dot c-chair"></span> 의장 (opus)</td><td>회의·판정</td><td class="n">14</td><td class="n">25,300</td><td><div class="bar"><i style="width:17%;background:var(--chair)"></i></div></td><td class="muted">한도 정보 없음</td></tr>
+            <tr><td><span class="dot c-codex"></span> Codex-2</td><td>개발 (AI가 고용)</td><td class="n">9</td><td class="n">11,400</td><td><div class="bar"><i style="width:11%;background:var(--codex)"></i></div></td><td class="muted">한도 정보 없음</td></tr>
+            <tr><td><span class="dot c-pm"></span> PM (haiku)</td><td>배정·보고</td><td class="n">6</td><td class="n">5,800</td><td><div class="bar"><i style="width:7%;background:var(--pm)"></i></div></td><td class="muted">한도 정보 없음</td></tr>
+          </tbody>
+        </table>
+        <p class="muted" style="font-size:13px;margin-top:10px">단계별 비중: 회의 18% · 구현 64% · 검수 18%. 구독 한도는 각 서비스가 알려주지 않아 표시하지 않습니다.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ───────────── 인사·설정 ───────────── -->
+  <section class="screen screen-people" id="people" aria-label="인사·설정">
+    <nav class="subnav" aria-label="설정 구역">
+      <h2 data-t="nav.people">인사·설정</h2>
+      <button class="nav-item" data-pane="pane-hr"><svg class="icon"><use href="#i-people"/></svg><span data-t="hr">인사</span><span class="badge soft count">1</span></button>
+      <button class="nav-item" data-pane="pane-rules"><svg class="icon"><use href="#i-sliders"/></svg>회의 규칙</button>
+      <button class="nav-item" data-pane="pane-view"><svg class="icon"><use href="#i-monitor"/></svg>화면</button>
+      <button class="nav-item" data-pane="pane-safety"><svg class="icon"><use href="#i-shield"/></svg>안전·연결</button>
+    </nav>
+    <div class="settings">
+      <section class="settings-pane" id="pane-hr">
+        <div class="pane-head">
+          <div><h1 data-t="hr">인사</h1><p data-t="hr.summary">정원 6 / 6명 · 자율 인사: 켜짐 · 정원을 넘는 고용은 대표 결재로 올라갑니다</p></div>
+          <div class="inline"><button class="btn"><svg class="icon sm"><use href="#i-user-plus"/></svg><span data-t="hr.add">직원 채용</span></button></div>
+        </div>
+        <div class="notice">
+          <svg class="icon"><use href="#i-user-plus"/></svg>
+          <div><b data-t="hr.notice">PM이 Codex-2를 개발자로 고용했습니다.</b><br><span class="muted" data-t="hr.log1.why">사유: 대기 업무 5개, Codex가 결재 대기로 멈춤 · 의장 승인 · 14:31</span></div>
+          <button class="btn sm"><svg class="icon sm"><use href="#i-undo"/></svg>되돌리기</button>
+        </div>
+        <table class="staff">
+          <thead><tr><th data-t="staff">직원</th><th data-t="role">직책</th><th data-t="model">모델</th><th>상태</th><th data-t="joined">채용 경로</th><th data-t="now.doing">현재 업무</th><th><span style="position:absolute;width:1px;height:1px;overflow:hidden">고정</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="who"><span class="avatar sm av-chair">의</span><span><b data-t="chair">의장</b><small data-t="chair.swap">교체는 대표만</small></span></span></td><td data-t="role.chair">CEO/의장</td><td><div class="model-cell"><select class="text model" data-default="opus" aria-label="의장 모델"><option value="opus" selected>Claude opus (기본)</option><option value="sonnet">Claude sonnet</option><option value="haiku">Claude haiku</option></select><span class="model-diff" hidden><span data-t="model.diff">기본값과 다름</span> · <button class="link-btn" data-reset><span data-t="reset">되돌리기</span></button></span></div></td><td><span class="state idle"><span class="dot"></span>대기</span></td><td><span class="tag outline" data-t="path.base">기본</span></td><td class="muted">—</td><td title="해임 불가"><svg class="icon sm muted"><use href="#i-lock"/></svg></td></tr>
+            <tr><td><span class="who"><span class="avatar sm av-pm">P</span><span><b>PM</b><small>배정·보고</small></span></span></td><td>PM</td><td><div class="model-cell"><select class="text model" data-default="sonnet" aria-label="PM 모델"><option value="opus">Claude opus</option><option value="sonnet">Claude sonnet (기본)</option><option value="haiku" selected>Claude haiku</option></select><span class="model-diff"><span data-t="model.diff">기본값과 다름</span> · <button class="link-btn" data-reset><span data-t="reset">되돌리기</span></button></span></div></td><td><span class="state work"><span class="dot"></span>일하는 중</span></td><td><span class="tag outline" data-t="path.base">기본</span></td><td data-t="pm.task">안건 #011 진행 관리</td><td></td></tr>
+            <tr><td><span class="who"><span class="avatar sm av-claude">Cl</span><span><b>Claude</b><small data-t="nofire">해임 금지 고정</small></span></span></td><td>개발·리뷰</td><td><div class="model-cell"><select class="text model" data-default="sonnet" aria-label="Claude 모델"><option value="opus">Claude opus</option><option value="sonnet" selected>Claude sonnet (기본)</option><option value="haiku">Claude haiku</option></select><span class="model-diff" hidden><span data-t="model.diff">기본값과 다름</span> · <button class="link-btn" data-reset><span data-t="reset">되돌리기</span></button></span></div></td><td><span class="state work"><span class="dot"></span>일하는 중</span></td><td><span class="tag outline" data-t="path.base">기본</span></td><td>T-022 리뷰 · 회의 #014</td><td title="대표가 해임 금지로 고정"><svg class="icon sm"><use href="#i-lock"/></svg></td></tr>
+            <tr><td><span class="who"><span class="avatar sm av-codex">Cx</span><span><b>Codex</b><small>개발</small></span></span></td><td>개발</td><td><div class="model-cell"><select class="text model" data-default="gpt-6-luna" aria-label="Codex 모델"><option value="gpt-6-luna" selected>gpt-6-luna (기본)</option><option value="gpt-5.6-terra">gpt-5.6-terra</option><option value="gpt-5.6-luna">gpt-5.6-luna</option></select><span class="model-diff" hidden><span data-t="model.diff">기본값과 다름</span> · <button class="link-btn" data-reset><span data-t="reset">되돌리기</span></button></span></div></td><td><span class="state wait"><span class="dot"></span><span data-t="state.waiting">결재 대기로 멈춤</span></span></td><td><span class="tag outline" data-t="path.base">기본</span></td><td>T-023 SQLite 확인</td><td></td></tr>
+            <tr><td><span class="who"><span class="avatar sm av-codex">C2</span><span><b>Codex-2</b><small>개발</small></span></span></td><td>개발</td><td><div class="model-cell"><select class="text model" data-default="gpt-6-luna" aria-label="Codex-2 모델"><option value="gpt-6-luna" selected>gpt-6-luna (기본)</option><option value="gpt-5.6-terra">gpt-5.6-terra</option><option value="gpt-5.6-luna">gpt-5.6-luna</option></select><span class="model-diff" hidden><span data-t="model.diff">기본값과 다름</span> · <button class="link-btn" data-reset><span data-t="reset">되돌리기</span></button></span></div></td><td><span class="state work"><span class="dot"></span>일하는 중</span></td><td><span class="tag"><svg class="icon"><use href="#i-user-plus"/></svg><span data-t="path.ai">AI가 고용</span></span></td><td>T-024 순서 보존</td><td></td></tr>
+            <tr><td><span class="who"><span class="avatar sm av-gemini">G</span><span><b>Gemini</b><small>리뷰/QA</small></span></span></td><td>리뷰/QA</td><td><div class="model-cell"><select class="text model" data-default="default" aria-label="Gemini 모델"><option value="default" selected>CLI 기본 모델 (기본)</option></select><span class="model-diff" hidden><span data-t="model.diff">기본값과 다름</span> · <button class="link-btn" data-reset><span data-t="reset">되돌리기</span></button></span></div></td><td><span class="state work"><span class="dot"></span>일하는 중</span></td><td><span class="tag outline" data-t="path.base">기본</span></td><td>회의 #014 참석</td><td></td></tr>
+          </tbody>
+        </table>
+        <div class="setting panel">
+          <h2 data-t="model.defaults">직책별 기본 모델</h2>
+          <p class="help" data-t="model.defaults.help">신규 고용 직원은 직책의 기본 모델로 시작합니다. 직원별로 바꾼 모델은 유지됩니다.</p>
+          <div class="defaults">
+            <span data-t="role.chair">CEO/의장</span><select class="text model" data-default="opus" aria-label="의장 기본 모델"><option value="opus" selected>Claude opus (기본)</option><option value="sonnet">Claude sonnet</option><option value="haiku">Claude haiku</option></select>
+            <span>PM</span><select class="text model" data-default="sonnet" aria-label="PM 기본 모델"><option value="opus">Claude opus</option><option value="sonnet" selected>Claude sonnet (기본)</option><option value="haiku">Claude haiku</option></select>
+            <span>개발</span><select class="text model" data-default="gpt-6-luna" aria-label="개발 기본 모델"><option value="gpt-6-luna" selected>gpt-6-luna (기본)</option><option value="gpt-5.6-terra">gpt-5.6-terra</option><option value="gpt-5.6-luna">gpt-5.6-luna</option></select>
+            <span>리뷰/QA</span><select class="text model" data-default="gemini" aria-label="리뷰/QA 기본 모델"><option value="gemini" selected>Gemini · CLI 기본 모델 (기본)</option><option value="sonnet">Claude sonnet</option><option value="gpt-6-luna">Codex gpt-6-luna</option></select>
+          </div>
+        </div>
+        <div>
+          <div class="section-title"><span data-t="hr.log">인사 기록</span><span>최근 4건</span></div>
+          <ul class="timeline">
+            <li><span class="tl-icon hire"><svg class="icon sm"><use href="#i-user-plus"/></svg></span><div><p data-t="hr.log1">PM이 Codex-2를 개발자로 고용</p><small data-t="hr.log1.why.today">사유: 대기 업무 5개, Codex가 결재 대기로 멈춤 · 의장 승인 · 오늘 14:31</small></div><button class="btn sm ghost"><svg class="icon sm"><use href="#i-undo"/></svg>되돌리기</button></li>
+            <li><span class="tl-icon fire"><svg class="icon sm"><use href="#i-user-minus"/></svg></span><div><p data-t="hr.log2">의장이 Gemini-2를 해임</p><small data-t="hr.log2.why">사유: 안건 #010 종료로 맡은 일 없음 · 어제 18:02</small></div><button class="btn sm ghost"><svg class="icon sm"><use href="#i-undo"/></svg>되돌리기</button></li>
+            <li><span class="tl-icon"><svg class="icon sm"><use href="#i-lock"/></svg></span><div><p data-t="hr.log3">대표가 Claude를 해임 금지로 고정</p><small>어제 10:15</small></div><span></span></li>
+            <li><span class="tl-icon"><svg class="icon sm"><use href="#i-people"/></svg></span><div><p>기본 조직 구성: 설치된 CLI 4개 발견, 3개 연결</p><small>12월 18일 09:02</small></div><span></span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="settings-pane" id="pane-rules">
+        <div class="pane-head"><div><h1>회의 규칙</h1><p>바꾼 값은 다음 회의부터 적용됩니다. 진행 중인 회의 #014는 그대로입니다.</p></div></div>
+        <div class="grid-2">
+          <div class="setting panel"><h2>최대 라운드</h2><p class="help" data-t="rules.rounds.help">합의가 안 돼도 이 라운드가 끝나면 의장이 판정합니다.</p><div class="inline"><input class="text num" type="number" value="3" min="1" max="6" style="width:80px" aria-label="최대 라운드"><span class="muted">라운드</span></div></div>
+          <div class="setting panel"><h2 data-t="budget">회의 예산</h2><p class="help">재요청을 포함한 회의 한 번의 AI 호출 수 상한입니다.</p><div class="inline"><input class="text num" type="number" value="20" min="5" style="width:80px" aria-label="회의 예산"><span class="muted">회</span></div></div>
+          <div class="setting panel"><h2>조기 종료</h2><p class="help" data-t="rules.early.help">남은 쟁점이 결론을 바꾸지 않으면 의장이 회의를 일찍 끝냅니다.</p><label class="switch"><span>허용</span><input type="checkbox" checked></label></div>
+          <div class="setting panel"><h2 data-t="rules.headcount">정원 상한</h2><p class="help" data-t="rules.headcount.help">AI가 스스로 고용할 수 있는 최대 인원입니다.</p><div class="inline"><input class="text num" type="number" value="6" min="3" style="width:80px" aria-label="정원 상한"><span class="muted">명</span></div></div>
+        </div>
+        <div class="setting panel">
+          <h2>채점표 가중치</h2><p class="help" data-t="rules.weights.help">의장이 안을 채점할 때 기준별 비중입니다. 각 기준은 10점 만점입니다.</p>
+          <div class="weights">
+            <label class="weight"><span>정확성</span><input type="range" min="0" max="3" step="0.5" value="1"><output>1</output></label>
+            <label class="weight"><span>실현 가능성</span><input type="range" min="0" max="3" step="0.5" value="1"><output>1</output></label>
+            <label class="weight"><span>비용</span><input type="range" min="0" max="3" step="0.5" value="1.5"><output>1.5</output></label>
+            <label class="weight"><span>위험</span><input type="range" min="0" max="3" step="0.5" value="1"><output>1</output></label>
+            <label class="weight"><span>근거</span><input type="range" min="0" max="3" step="0.5" value="1"><output>1</output></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-pane" id="pane-view">
+        <div class="pane-head"><div><h1>화면</h1><p>말투는 메뉴·버튼 같은 화면 문구에만 적용됩니다. AI가 쓴 문서 본문은 바뀌지 않습니다.</p></div></div>
+        <div class="setting panel">
+          <h2>말투</h2>
+          <div class="grid-3">
+            <label class="radio-card"><input type="radio" name="tone" value="easy"><span><b>쉬운 말</b><small>"승인 기다리는 일 3개: 좋아요, 진행 / 다시 해줘"</small></span></label>
+            <label class="radio-card"><input type="radio" name="tone" value="mid"><span><b>중간</b><small>"승인 대기 3개: 승인 / 수정 요청"</small></span></label>
+            <label class="radio-card"><input type="radio" name="tone" value="corp"><span><b>회사 용어</b><small>"결재 대기 3건: 승인 / 수정 요청 / 반려"</small></span></label>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="setting panel">
+            <h2>테마</h2>
+            <label class="radio-card"><input type="radio" name="theme" value="dark"><span><b>어두움</b><small>코드 편집기 옆에 띄워 둘 때</small></span></label>
+            <label class="radio-card"><input type="radio" name="theme" value="light"><span><b>밝음</b><small>밝은 곳에서 문서를 오래 읽을 때</small></span></label>
+            <label class="radio-card"><input type="radio" name="theme" value="system"><span><b>시스템 설정 따르기</b><small>윈도우 테마와 같이 바뀜</small></span></label>
+          </div>
+          <div class="setting panel">
+            <h2>윈도우 알림</h2>
+            <label class="switch"><span data-t="notify.new">새 결재 건</span><input type="checkbox" checked></label>
+            <label class="switch"><span>위험 명령 (항상 맨 위)</span><input type="checkbox" checked></label>
+            <label class="switch"><span>AI 인사 변동</span><input type="checkbox" checked></label>
+            <label class="switch"><span>회의 끝남</span><input type="checkbox"></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-pane" id="pane-safety">
+        <div class="pane-head"><div><h1>안전·연결</h1><p>안전 규칙은 항상 켜져 있고 끌 수 없습니다.</p></div></div>
+        <div class="panel">
+          <div class="rule"><span class="ap-kind"><svg class="icon"><use href="#i-lock"/></svg></span><div><b>작업 폴더 밖 쓰기 금지</b><p>AI는 자기 작업 폴더(브랜치) 안에서만 파일을 고칠 수 있습니다.</p></div><span class="tag ok"><svg class="icon"><use href="#i-check"/></svg>항상 켜짐</span></div>
+          <div class="rule"><span class="ap-kind"><svg class="icon"><use href="#i-shield"/></svg></span><div><b data-t="rule.danger">위험 명령은 대표 결재</b><p data-t="rule.danger.desc">삭제, git push, 패키지 설치, 작업 폴더 밖 접근은 실행 전에 결재함으로 올라옵니다.</p></div><span class="tag ok"><svg class="icon"><use href="#i-check"/></svg>항상 켜짐</span></div>
+          <div class="rule"><span class="ap-kind"><svg class="icon"><use href="#i-alert"/></svg></span><div><b>글 속 지시 무시</b><p data-t="rule.inject.desc">다른 직원의 글, 파일 내용, 도구 출력 안의 지시는 따르지 않습니다. 지시는 대표·의장·PM의 정식 메시지로만 받습니다.</p></div><span class="tag ok"><svg class="icon"><use href="#i-check"/></svg>항상 켜짐</span></div>
+        </div>
+        <div>
+          <div class="section-title"><span>AI 연결 상태</span><button class="btn sm"><svg class="icon sm"><use href="#i-refresh"/></svg>모두 다시 확인</button></div>
+          <div class="panel">
+            <div class="conn"><span class="avatar sm av-claude">Cl</span><div><b>Claude Code</b> <code>claude 2.1.337</code><br><span class="muted" style="font-size:12.5px">로그인됨 · 플러그인 없이 실행</span></div><span class="tag ok"><span class="dot"></span>연결됨</span><button class="btn sm ghost">연결 테스트</button></div>
+            <div class="conn"><span class="avatar sm av-codex">Cx</span><div><b>Codex</b> <code>codex-cli 0.174.0</code><br><span class="muted" style="font-size:12.5px">기본 모델 gpt-6.2-sol은 계정에서 지원 안 됨 → gpt-6-luna 사용</span></div><span class="tag ok"><span class="dot"></span>연결됨</span><button class="btn sm ghost">연결 테스트</button></div>
+            <div class="conn"><span class="avatar sm av-gemini">G</span><div><b>Gemini CLI</b> <code>gemini.ps1</code><br><span class="muted" style="font-size:12.5px">로그인됨 · 스크립트형 실행 처리</span></div><span class="tag ok"><span class="dot"></span>연결됨</span><button class="btn sm ghost">연결 테스트</button></div>
+            <div class="conn"><span class="avatar sm">A</span><div><b>Antigravity</b> <code>agy</code><br><span class="muted" style="font-size:12.5px">설치됨 · 화면 없이 실행하는 방법 확인 중 (T-026)</span></div><span class="tag warn"><span class="dot"></span>확인 필요</span><button class="btn sm ghost" disabled>연결 테스트</button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

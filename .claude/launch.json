@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mockup",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["design/mockup/serve.mjs"],
+      "port": 5178
+    },
+    {
+      "name": "desktop-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "apps/desktop", "run", "web"],
+      "port": 5179
+    }
+  ]
+}

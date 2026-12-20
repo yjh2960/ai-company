@@ -1,0 +1,90 @@
+{
+  "name": "@ai-company/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI 회사 — 데스크톱 앱 (Electron + React)",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "web": "vite --config vite.web.config.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "dist": "electron-vite build && electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "build": {
+    "appId": "com.yjh2960.ai-company",
+    "productName": "AI 회사",
+    "artifactName": "AI-Company-Setup-${version}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../../org/roles",
+        "to": "roles",
+        "filter": [
+          "*.md"
+        ]
+      },
+      {
+        "from": "../../packages/engine/browser-mcp.mjs",
+        "to": "browser/browser-mcp.mjs"
+      },
+      {
+        "from": "../../packages/engine/browser-login.mjs",
+        "to": "browser/browser-login.mjs"
+      },
+      {
+        "from": "../../packages/engine/node_modules/@playwright/mcp",
+        "to": "browser/node_modules/@playwright/mcp"
+      },
+      {
+        "from": "../../packages/engine/node_modules/playwright",
+        "to": "browser/node_modules/playwright"
+      },
+      {
+        "from": "../../packages/engine/node_modules/playwright-core",
+        "to": "browser/node_modules/playwright-core"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "AI 회사"
+    }
+  }
+}
