@@ -2,6 +2,7 @@
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
+import { listCodexModels } from '../../../../packages/engine/src/adapters/codexModels.ts';
 import { detectCodexSandbox } from '../../../../packages/engine/src/adapters/codexSandbox.ts';
 import { nodeCommand, resolveGeminiEntry } from '../../../../packages/engine/src/adapters/gemini.ts';
 import { LOCAL_SERVERS, listLocalModels } from '../../../../packages/engine/src/adapters/local.ts';
@@ -45,17 +46,23 @@ export async function detectAgents(run = runProcess, fetchImpl?: typeof fetch, p
       return { kind, ok: false, error: `${s.label}가 실행 중이 아님 (${s.baseUrl})`, models: [], local: true };
     }
   });
-  const codex = probe('codex', 'codex', ['--version']).then(async (s) => {
-    if (!s.ok || platform !== 'win32') return s;
+  const codexWarning = async (): Promise<string | undefined> => {
+    if (platform !== 'win32') return undefined;
     // MXC 격리가 되면 받은 폴더만 읽고 코드 담당도 맡는다 (Secondary Logon과 상관없음)
-    if ((await detectCodexSandbox({ run, platform })) === 'mxc') return s;
+    if ((await detectCodexSandbox({ run, platform })) === 'mxc') return undefined;
     try {
       // 설정을 읽기만 한다 (바꾸지 않음)
       const r = await run('sc', ['qc', 'seclogon'], { timeoutMs: 10_000 });
-      return { ...s, warning: /START_TYPE\s*:\s*\d+\s+DISABLED/i.test(r.stdout) ? CODEX_SECLOGON_WARNING : CODEX_NO_MXC_WARNING };
+      return /START_TYPE\s*:\s*\d+\s+DISABLED/i.test(r.stdout) ? CODEX_SECLOGON_WARNING : CODEX_NO_MXC_WARNING;
     } catch {
-      return { ...s, warning: CODEX_NO_MXC_WARNING };
+      return CODEX_NO_MXC_WARNING;
     }
+  };
+  const codex = probe('codex', 'codex', ['--version']).then(async (s) => {
+    if (!s.ok) return s;
+    // 쓸 수 있는 모델은 구독에 따라 바뀌어 Codex에게 직접 묻는다 (못 물으면 고정 목록)
+    const [models, warning] = await Promise.all([listCodexModels(run), codexWarning()]);
+    return { ...s, ...(models ? { models } : {}), ...(warning ? { warning } : {}) };
   });
   return Promise.all([probe('claude', 'claude', ['--version']), codex, gemini, ...local]);
 }

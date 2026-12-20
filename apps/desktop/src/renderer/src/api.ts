@@ -352,7 +352,7 @@ function createMockApi(): DesktopApi {
     getCompany: async () => company,
     detectAgents: async () => [
       { kind: 'claude', ok: true, version: '2.1.337 (Claude Code)', models: ['opus', 'sonnet', 'haiku'] },
-      { kind: 'codex', ok: true, version: 'codex-cli 0.174.0', models: ['gpt-6-luna', 'gpt-5.6-terra', 'gpt-5.6-luna'] },
+      { kind: 'codex', ok: true, version: 'codex-cli 0.174.0', models: ['gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6.1-sol', 'gpt-6-astra', 'gpt-6-sol', 'gpt-6-luna', 'gpt-5.6-luna'] },
       { kind: 'gemini', ok: true, version: '0.72.1', models: ['default'] },
       { kind: 'strata', ok: false, error: 'Strata가 실행 중이 아님', models: [], local: true },
       { kind: 'ollama', ok: false, error: 'Ollama가 실행 중이 아님', models: [], local: true },

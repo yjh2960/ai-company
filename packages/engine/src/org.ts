@@ -10,7 +10,8 @@ export const ROLE_NAMES: Record<Role, string> = { chair: 'CEO/의장', pm: 'PM',
 /** 구독형 AI 도구별로 고를 수 있는 모델 (로컬 AI는 서버에 설치된 모델을 그때그때 읽는다) */
 export const MODEL_CATALOG: Record<string, string[]> = {
   claude: ['opus', 'sonnet', 'haiku'],
-  codex: ['gpt-6-luna', 'gpt-5.6-terra', 'gpt-5.6-luna'],
+  // Codex는 연결 확인 때 Codex에게 직접 묻는다 (adapters/codexModels.ts). 이것은 못 물었을 때 쓰는 목록 (2026-12-21 기준, 이 계정에서 9개 모두 확인)
+  codex: ['gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6.1-sol', 'gpt-6-astra', 'gpt-6-sol', 'gpt-6-luna', 'gpt-5.6-luna'],
   gemini: ['default'],
 };
 
@@ -69,7 +70,8 @@ export type Available = Record<string, string[]>;
 export const isModelName = (m: string) => /^[\w.:\/-]{1,80}$/.test(m);
 
 /** 저장된 설정을 검사할 때: 구독형은 목록 안에서, 로컬은 이름 형식만 본다 (서버가 꺼져 있을 수 있음) */
-export const knownModel = (kind: string, model: string) => (isLocalKind(kind) ? isModelName(model) : (MODEL_CATALOG[kind] ?? []).includes(model));
+/** 저장된 회사 설정의 모델 검사. 로컬 AI와 Codex는 목록이 바뀌므로(설치한 모델·구독) 이름 모양만 본다 — 쓸 수 없는 모델이면 실행할 때 CLI가 알려 준다 */
+export const knownModel = (kind: string, model: string) => (isLocalKind(kind) || kind === 'codex' ? isModelName(model) : (MODEL_CATALOG[kind] ?? []).includes(model));
 
 /** 메인 AI에게 보낼 배치 요청 */
 export function orgPrompt(work: string, chair: Pick<Staff, 'kind' | 'model'>, available: Available): string {

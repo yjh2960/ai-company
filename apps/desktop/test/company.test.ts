@@ -56,7 +56,9 @@ test('회사 설정 검증: 의장 1명, 정원, 없는 모델, 회의 참석 2�
   assert.doesNotThrow(() => validateCompany(company()));
   const c = company();
   assert.throws(() => validateCompany({ ...c, staff: c.staff.filter((s) => s.role !== 'chair') }), /의장은 1명/);
-  assert.throws(() => validateCompany({ ...c, staff: c.staff.map((s) => (s.name === 'Codex' ? { ...s, model: 'gpt-99' } : s)) }), /쓸 수 없는 모델/);
+  assert.throws(() => validateCompany({ ...c, staff: c.staff.map((s) => (s.kind === 'claude' ? { ...s, model: 'gpt-99' } : s)) }), /쓸 수 없는 모델/);
+  // Codex 모델은 구독에 따라 바뀌어 새 이름도 저장된다 (쓸 수 없으면 실행 때 Codex가 알려 준다)
+  assert.doesNotThrow(() => validateCompany({ ...c, staff: c.staff.map((s) => (s.name === 'Codex' ? { ...s, model: 'gpt-99' } : s)) }));
   assert.throws(() => validateCompany({ ...c, staff: c.staff.map((s) => ({ ...s, inMeetings: false })) }), /2명 이상/);
   const seven = Array.from({ length: 6 }, (_, i) => ({ ...c.staff[1]!, name: `Codex-${i}` }));
   assert.throws(() => validateCompany({ ...c, staff: [c.staff[0]!, ...seven] }), /최대 6명/);
@@ -122,4 +124,17 @@ test('연결 확인: Windows에서 MXC 격리가 없으면 Codex 경고 (Seconda
   assert.equal(mxc.find((a) => a.kind === 'codex')!.warning, undefined, 'MXC 격리가 되면 경고 없음 (Secondary Logon과 상관없음)');
   const mac = await detectAgents(fake('START_TYPE : 4 DISABLED') as never, noLocal, 'darwin');
   assert.equal(mac.find((a) => a.kind === 'codex')!.warning, undefined, 'Windows에서만 본다');
+});
+
+test('연결 확인: Codex 모델은 Codex에게 직접 묻고(구독에 따라 바뀜), 못 읽으면 고정 목록을 쓴다', async () => {
+  const listed = JSON.stringify({ models: [{ slug: 'gpt-7-nova', visibility: 'list', priority: 1 }, { slug: 'gpt-6-luna', visibility: 'list', priority: 2 }, { slug: 'gpt-old', visibility: 'list', priority: 3, upgrade: { model: 'gpt-7-nova' } }] });
+  const fake = (models: string | null) => async (cmd: string, args: string[]): Promise<RunResult> => {
+    if (cmd === 'codex' && args[0] === 'debug') return models === null ? { code: 1, stdout: '', stderr: 'unknown' } : { code: 0, stdout: models, stderr: '' };
+    return { code: 0, stdout: `${cmd} 1.0.0\n`, stderr: '' };
+  };
+  const noLocal = (async () => { throw new Error('ECONNREFUSED'); }) as unknown as typeof fetch;
+  const asked = await detectAgents(fake(listed) as never, noLocal, 'darwin');
+  assert.deepEqual(asked.find((a) => a.kind === 'codex')!.models, ['gpt-7-nova', 'gpt-6-luna'], '곧 사용이 끝나는 모델은 뺀다');
+  const fallback = await detectAgents(fake(null) as never, noLocal, 'darwin');
+  assert.ok(fallback.find((a) => a.kind === 'codex')!.models.includes('gpt-6.3-astra'), '못 물으면 고정 목록');
 });
